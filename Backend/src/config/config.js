@@ -16,6 +16,17 @@ if(!process.env.REDIS_URL){
     throw new Error('REDIS_URL is not defined in the environment variables');
 }
 
+if(!process.env.BREVO_API_KEY){
+    throw new Error('BREVO_API_KEY is not defined in the environment variables');
+}
+
+if(!process.env.EMAIL_FROM_EMAIL){
+    throw new Error('EMAIL_FROM_EMAIL is not defined in the environment variables');
+}
+
+if(!process.env.EMAIL_FROM_NAME){
+    throw new Error('EMAIL_FROM_NAME is not defined in the environment variables');
+}
 
 
 
@@ -24,6 +35,9 @@ export const config ={
     MONGO_URI: process.env.MONGO_URI,
     REDIS_URL: process.env.REDIS_URL || 'redis://default:6379',
     CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
+    BREVO_API_KEY: process.env.BREVO_API_KEY || '',
+    EMAIL_FROM_EMAIL: process.env.EMAIL_FROM_EMAIL || 'noreply@outagecopilot.com',
+    EMAIL_FROM_NAME: process.env.EMAIL_FROM_NAME || 'Outage Copilot',
     NODE_ENV: process.env.NODE_ENV || 'development'
 
 }
