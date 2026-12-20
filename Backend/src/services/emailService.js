@@ -1,4 +1,6 @@
 import { sendWithBrevo } from '../providers/brevo.provider.js';
+import { emailQueue } from '../queues/emailQueue.js';
+import { JOB_NAMES } from '../constants/queueNames.js';
 import { AppError } from '../utils/AppError.js';
 import { isValidEmail, isNonEmptyString } from '../utils/validators.js';
 import { logger } from '../utils/logger.js';
@@ -11,6 +13,7 @@ const validateEmail = ({ to, subject, html, text }) => {
   }
 };
 
+// this function is called by the worker to send the email
 export const sendEmail = async (email) => {
   validateEmail(email);
 
@@ -18,4 +21,27 @@ export const sendEmail = async (email) => {
 
   logger.info(`Email sent via ${result.provider} to ${email.to} (id: ${result.messageId})`);
   return result;
+};
+
+// this function is called by the controller to queue the email for sending
+export const queueEmail = async ({ to, subject, html, text }) => {
+  const email = { to, subject, html, text };
+  validateEmail(email);
+
+  const job = await emailQueue.add(JOB_NAMES.SEND_EMAIL, { ...email, to: to.trim() });
+
+  logger.info(`Email queued for ${email.to} (job: ${job.id})`);
+  return job;
+};
+
+export const getEmailJobStatus = async (jobId) => {
+  const job = await emailQueue.getJob(jobId);
+  if (!job) throw new AppError('Email job not found', 404);
+
+  return {
+    id: job.id,
+    state: await job.getState(),
+    attemptsMade: job.attemptsMade,
+    failedReason: job.failedReason || null,
+  };
 };

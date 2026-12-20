@@ -3,9 +3,11 @@ import {config} from './src/config/config.js';
 import connectDB from './src/config/database.js';
 import { logger } from './src/utils/logger.js';
 import { connectRedis } from './src/config/redis.js';
+import { startEmailWorker } from './src/workers/emailWorker.js';
 
-connectDB();
+await connectDB();
 await connectRedis();
+ startEmailWorker();
 
 const PORT = config.PORT;
 
