@@ -1,5 +1,6 @@
 import { AppError } from './AppError.js';
 import { retry } from './retry.js';
+import {fetchWithTimeout} from './fetchWithTimeout.js';
 
 const RETRYABLE_STATUS = [408, 429, 500, 502, 503, 504];
 
@@ -10,8 +11,7 @@ export class HttpError extends AppError {
   }
 }
 
-// Server ke temporary errors aur network/timeout failures par hi dobara try karo.
-// 400, 401, 404 jaise errors retry karne se theek nahi hote.
+// 400,401,404 this type of errors are not retryable.
 const isRetryable = (error) =>
   error instanceof HttpError ? RETRYABLE_STATUS.includes(error.statusCode) : true;
 

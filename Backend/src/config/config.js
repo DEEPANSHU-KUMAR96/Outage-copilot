@@ -38,6 +38,7 @@ export const config ={
     BREVO_API_KEY: process.env.BREVO_API_KEY || '',
     EMAIL_FROM_EMAIL: process.env.EMAIL_FROM_EMAIL || 'noreply@outagecopilot.com',
     EMAIL_FROM_NAME: process.env.EMAIL_FROM_NAME || 'Outage Copilot',
+    statusCheckIntervalMs: Number(process.env.STATUS_CHECK_INTERVAL_MS) || 60000,
     NODE_ENV: process.env.NODE_ENV || 'development'
 
 }
