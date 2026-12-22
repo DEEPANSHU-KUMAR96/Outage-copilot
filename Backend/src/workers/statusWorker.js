@@ -2,6 +2,7 @@ import { Worker } from 'bullmq';
 import { redis } from '../config/redis.js';
 import { QUEUE_NAMES } from '../constants/queueNames.js';
 import { checkAllServices } from '../services/statusService.js';
+import { sendIncidentAlerts } from '../services/alertService.js';
 import { logger } from '../utils/logger.js';
 
 const processStatusJob = async () => {
@@ -11,6 +12,8 @@ const processStatusJob = async () => {
     const log = type === 'opened' ? logger.warn : logger.info;
     log(`Incident ${type}: ${service.name} (${service.status})`);
   });
+
+  await sendIncidentAlerts(events);
 
   return { changes: events.length };
 };

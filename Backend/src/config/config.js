@@ -28,6 +28,14 @@ if(!process.env.EMAIL_FROM_NAME){
     throw new Error('EMAIL_FROM_NAME is not defined in the environment variables');
 }
 
+if(!process.env.TELEGRAM_BOT_TOKEN){
+    throw new Error('TELEGRAM_BOT_TOKEN is not defined in the environment variables');
+}
+
+if(!process.env.TELEGRAM_CHAT_IDS){
+    throw new Error('TELEGRAM_CHAT_IDS is not defined in the environment variables');
+}
+
 
 
 export const config ={
@@ -39,6 +47,11 @@ export const config ={
     EMAIL_FROM_EMAIL: process.env.EMAIL_FROM_EMAIL || 'noreply@outagecopilot.com',
     EMAIL_FROM_NAME: process.env.EMAIL_FROM_NAME || 'Outage Copilot',
     statusCheckIntervalMs: Number(process.env.STATUS_CHECK_INTERVAL_MS) || 60000,
+    TELEGRAM_BOT_TOKEN: process.env.TELEGRAM_BOT_TOKEN,
+    TELEGRAM_CHAT_IDS: (process.env.TELEGRAM_CHAT_IDS || '')
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean),
     NODE_ENV: process.env.NODE_ENV || 'development'
 
 }
