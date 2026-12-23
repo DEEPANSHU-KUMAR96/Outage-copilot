@@ -5,3 +5,6 @@ export const isValidEmail = (value) =>
 
 export const isNonEmptyString = (value) =>
   typeof value === 'string' && value.trim().length > 0;
+
+export const isStringWithin = (value, maxLength) =>
+  typeof value === 'string' && value.trim().length > 0 && value.length <= maxLength;

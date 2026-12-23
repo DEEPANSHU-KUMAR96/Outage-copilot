@@ -36,6 +36,14 @@ if(!process.env.TELEGRAM_CHAT_IDS){
     throw new Error('TELEGRAM_CHAT_IDS is not defined in the environment variables');
 }
 
+if(!process.env.GROQ_API_KEY){
+    throw new Error('GROQ_API_KEY is not defined in the environment variables');
+}
+
+if(!process.env.GROQ_MODEL){
+    throw new Error('GROQ_MODEL is not defined in the environment variables');
+}
+
 
 
 export const config ={
@@ -52,6 +60,8 @@ export const config ={
         .split(',')
         .map((id) => id.trim())
         .filter(Boolean),
+        GROQ_API_KEY: process.env.GROQ_API_KEY || '',
+        GROQ_MODEL: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
     NODE_ENV: process.env.NODE_ENV || 'development'
 
 }

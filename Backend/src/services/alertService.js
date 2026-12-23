@@ -1,5 +1,7 @@
 import { config } from '../config/config.js';
 import { isTelegramConfigured, sendTelegramMessage } from '../providers/telegram.provider.js';
+import { summarizeIncident } from './aiService.js';
+import { getAllStatuses } from './statusService.js';
 import { SERVICE_STATUS } from '../constants/statuses.js';
 import { formatDuration, formatTimeIST } from '../utils/formatters.js';
 import { logger } from '../utils/logger.js';
@@ -24,6 +26,16 @@ const buildMessage = ({ type, incident }) => {
   return `✅ ${incident.serviceName} is back UP\nDowntime: ${downtime}`;
 };
 
+// if fails to generate summary, it will log the error and return the original message without AI summary
+const addAiSummary = async (message, event) => {
+  if (event.type !== 'opened') return message;
+
+  const services = await getAllStatuses();
+  const summary = await summarizeIncident({ incident: event.incident, services });
+
+  return summary ? `${message}\n\n🤖 ${summary}` : message;
+};
+
 export const sendIncidentAlerts = async (events) => {
   if (events.length === 0) return;
 
@@ -33,7 +45,7 @@ export const sendIncidentAlerts = async (events) => {
   }
 
   for (const event of events) {
-    const message = buildMessage(event);
+    const message = await addAiSummary(buildMessage(event), event);
 
     const results = await Promise.allSettled(
       config.TELEGRAM_CHAT_IDS.map((chatId) => sendTelegramMessage(chatId, message))
@@ -42,5 +54,7 @@ export const sendIncidentAlerts = async (events) => {
     results
       .filter((result) => result.status === 'rejected')
       .forEach((result) => logger.error(result.reason.message));
+
+    logger.info(`Alert processed for ${event.type}: ${event.incident.serviceName}`);
   }
 };
