@@ -43,6 +43,13 @@ if(!process.env.GROQ_API_KEY){
 if(!process.env.GROQ_MODEL){
     throw new Error('GROQ_MODEL is not defined in the environment variables');
 }
+if(!process.env.JWT_SECRET){
+    throw new Error('JWT_SECRET is not defined in the environment variables');
+}
+
+if(!process.env.JWT_EXPIRES_IN){
+    throw new Error('JWT_EXPIRES_IN is not defined in the environment variables');
+}
 
 
 
@@ -62,6 +69,8 @@ export const config ={
         .filter(Boolean),
         GROQ_API_KEY: process.env.GROQ_API_KEY || '',
         GROQ_MODEL: process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+        JWT_SECRET: process.env.JWT_SECRET || 'default-secret',
+        JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '1h',
     NODE_ENV: process.env.NODE_ENV || 'development'
 
 }
