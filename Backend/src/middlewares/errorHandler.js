@@ -8,11 +8,16 @@ export const notFound = (req, res) =>
 // we need to add the next parameter here, otherwise express will 
 // not recognize this as an error handling middleware
 export const errorHandler = (err, req, res, next) => {
-  logger.error(err.message, err);
-
   const statusCode = err.statusCode || 500;
+
+  if (statusCode >= 500) {
+    logger.error(err.message, err);
+  } else {
+    logger.warn(`${statusCode} ${req.method} ${req.originalUrl}: ${err.message}`);
+  }
+
   const message =
-    statusCode === 500 && config.isProduction ? 'Internal server error' : err.message;
+    statusCode === 500 && isProduction ? 'Internal server error' : err.message;
 
   sendError(res, message, statusCode);
 };

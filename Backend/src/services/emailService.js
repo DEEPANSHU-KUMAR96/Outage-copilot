@@ -24,19 +24,22 @@ export const sendEmail = async (email) => {
 };
 
 // this function is called by the controller to queue the email for sending
-export const queueEmail = async ({ to, subject, html, text }) => {
+// Adds the email to the queue. Controllers call this.
+export const queueEmail = async ({ to, subject, html, text, userId }) => {
   const email = { to, subject, html, text };
   validateEmail(email);
 
-  const job = await emailQueue.add(JOB_NAMES.SEND_EMAIL, { ...email, to: to.trim() });
+  const job = await emailQueue.add(JOB_NAMES.SEND_EMAIL, { ...email, to: to.trim(), userId });
 
   logger.info(`Email queued for ${email.to} (job: ${job.id})`);
   return job;
 };
 
-export const getEmailJobStatus = async (jobId) => {
+export const getEmailJobStatus = async (jobId, userId) => {
   const job = await emailQueue.getJob(jobId);
-  if (!job) throw new AppError('Email job not found', 404);
+
+  // Same 404 for "missing" and "not yours", so job ids of other users can't be probed
+  if (!job || job.data.userId !== userId) throw new AppError('Email job not found', 404);
 
   return {
     id: job.id,

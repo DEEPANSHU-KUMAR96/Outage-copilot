@@ -1,19 +1,17 @@
 import { Router } from 'express';
 import { getHealth } from '../controllers/health.controller.js';
-import emailRoutes from './email.routes.js';
+import authRoutes from './auth.routes.js';
 import statusRoutes from './status.routes.js';
+import emailRoutes from './email.routes.js';
 import aiRoutes from './ai.routes.js';
+import { protect } from '../middlewares/auth.js';
 
 const router = Router();
 
 router.get('/health', getHealth);
-router.use('/emails', emailRoutes);
+router.use('/auth', authRoutes);
 router.use('/status', statusRoutes);
-
-
-router.use('/ai', aiRoutes);
+router.use('/emails', protect, emailRoutes);
+router.use('/ai', protect, aiRoutes);
 
 export default router;
-
-
-
