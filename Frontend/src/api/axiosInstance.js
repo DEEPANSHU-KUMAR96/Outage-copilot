@@ -10,7 +10,7 @@ export const api = axios.create({
 });
 
 api.interceptors.response.use(
-  (response) => response.data,
+  (response) => response.data?.data ?? response.data,
   (error) => {
     const isProtectedRequest = /^\/(?:auth\/me|emails|ai)(?:\/|$)/.test(
       error.config?.url || ''

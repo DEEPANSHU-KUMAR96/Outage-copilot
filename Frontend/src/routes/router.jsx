@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import ProtectedRoute from './ProtectedRoute';
 import AuthPage from '../features/auth/pages/AuthPage';
-import DashboardPage from '../features/auth/pages/DashboardPage';
+import DashboardPage from '../features/status/pages/DashboardPage';
 
 export const router = createBrowserRouter([
   {

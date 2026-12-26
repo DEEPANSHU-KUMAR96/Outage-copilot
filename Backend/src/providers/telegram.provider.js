@@ -11,7 +11,8 @@ export const sendTelegramMessage = async (chatId, text) => {
   try {
     await httpClient.post(url, { chat_id: chatId, text, disable_web_page_preview: true });
   } catch (error) {
-    // If the error is an instance of HttpError, we can extract the description from the response body if available. Otherwise, we fall back to the status code or the error message.
+    // If the error is an instance of HttpError, we can extract the description from the response body if available.
+    //  Otherwise, we fall back to the status code or the error message.
     const reason = error instanceof HttpError ? error.body?.description || `HTTP ${error.statusCode}` : error.message;
     throw new AppError(`Telegram failed for chat ${chatId}: ${reason}`, error.statusCode || 500);
   }
