@@ -1,5 +1,7 @@
 import { config } from '../config/config.js';
 import { isTelegramConfigured, sendTelegramMessage } from '../providers/telegram.provider.js';
+import { alertQueue } from '../queues/alertQueue.js';
+import { JOB_NAMES } from '../constants/queueNames.js';
 import { summarizeIncident } from './aiService.js';
 import { getAllStatuses } from './statusService.js';
 import { SERVICE_STATUS } from '../constants/statuses.js';
@@ -26,7 +28,7 @@ const buildMessage = ({ type, incident }) => {
   return `✅ ${incident.serviceName} is back UP\nDowntime: ${downtime}`;
 };
 
-// if fails to generate summary, it will log the error and return the original message without AI summary
+// AI summary is added only for newly opened incidents
 const addAiSummary = async (message, event) => {
   if (event.type !== 'opened') return message;
 
@@ -34,6 +36,17 @@ const addAiSummary = async (message, event) => {
   const summary = await summarizeIncident({ incident: event.incident, services });
 
   return summary ? `${message}\n\n🤖 ${summary}` : message;
+};
+
+// Adds one job per chat. The job id makes the same alert impossible to queue twice.
+export const queueTelegramAlert = async (message, alertKey) => {
+  await alertQueue.addBulk(
+    config.TELEGRAM_CHAT_IDS.map((chatId) => ({
+      name: JOB_NAMES.SEND_ALERT,
+      data: { chatId, message },
+      opts: { jobId: `${alertKey}-${chatId}` }, // BullMQ ids cannot contain ":"
+    }))
+  );
 };
 
 export const sendIncidentAlerts = async (events) => {
@@ -46,15 +59,11 @@ export const sendIncidentAlerts = async (events) => {
 
   for (const event of events) {
     const message = await addAiSummary(buildMessage(event), event);
+    await queueTelegramAlert(message, `incident-${event.incident.id}-${event.type}`);
 
-    const results = await Promise.allSettled(
-      config.TELEGRAM_CHAT_IDS.map((chatId) => sendTelegramMessage(chatId, message))
-    );
-
-    results
-      .filter((result) => result.status === 'rejected')
-      .forEach((result) => logger.error(result.reason.message));
-
-    logger.info(`Alert processed for ${event.type}: ${event.incident.serviceName}`);
+    logger.info(`Alert queued for ${event.type}: ${event.incident.serviceName}`);
   }
 };
+
+// Called by the worker. Throws on failure so the queue can retry.
+export const deliverAlert = ({ chatId, message }) => sendTelegramMessage(chatId, message);

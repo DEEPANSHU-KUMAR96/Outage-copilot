@@ -2,14 +2,10 @@ import { Worker, UnrecoverableError } from 'bullmq';
 import { redis } from '../config/redis.js';
 import { QUEUE_NAMES } from '../constants/queueNames.js';
 import { sendEmail } from '../services/emailService.js';
+import { isPermanentFailure } from '../utils/queueErrors.js';
 import { logger } from '../utils/logger.js';
 
-const TEMPORARY_CLIENT_ERRORS = [408, 429];
 
-const isPermanentFailure = (error) =>
-  error.statusCode >= 400 &&
-  error.statusCode < 500 &&
-  !TEMPORARY_CLIENT_ERRORS.includes(error.statusCode);
 
 const processEmailJob = async (job) => {
   try {
