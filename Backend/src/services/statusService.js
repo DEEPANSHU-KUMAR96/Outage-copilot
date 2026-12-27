@@ -42,6 +42,7 @@ const syncIncident = async (service) => {
     if (!openIncident) return null;
 
     openIncident.status = INCIDENT_STATUS.RESOLVED;
+     openIncident.resolution = 'recovered';
     openIncident.resolvedAt = new Date();
     await openIncident.save();
     return { type: 'resolved', service, incident: openIncident };
@@ -64,7 +65,30 @@ const checkService = async (target) => {
   return syncIncident(service);
 };
 
+// Keeps the database in step with config/services.js.
+// A service removed from the config must not leave a stuck open incident behind.
+const cleanUpRemovedServices = async () => {
+  const activeKeys = MONITORED_SERVICES.map((service) => service.key);
+
+  const closed = await Incident.updateMany(
+    { status: INCIDENT_STATUS.OPEN, serviceKey: { $nin: activeKeys } },
+    {
+      $set: {
+        status: INCIDENT_STATUS.RESOLVED,
+        resolution: 'monitor_removed',
+        resolvedAt: new Date(),
+      },
+    }
+  );
+
+  if (closed.modifiedCount > 0) {
+    logger.info(`Closed ${closed.modifiedCount} incident(s) of services no longer monitored`);
+  }
+};
+
 export const checkAllServices = async () => {
+
+  await cleanUpRemovedServices();
   const control = await httpCheck(CONTROL_URL);
   if (control.status === SERVICE_STATUS.DOWN) {
     logger.warn('Internet connectivity check failed, skipping this cycle');
@@ -75,7 +99,10 @@ export const checkAllServices = async () => {
   return events.filter(Boolean);
 };
 
-export const getAllStatuses = () => ServiceStatus.find().sort({ name: 1 });
+export const getAllStatuses = () =>
+  ServiceStatus.find({ key: { $in: MONITORED_SERVICES.map((service) => service.key) } }).sort({ name: 1 });
 
 export const getRecentIncidents = (limit = 20) =>
   Incident.find().sort({ startedAt: -1 }).limit(limit);
+
+

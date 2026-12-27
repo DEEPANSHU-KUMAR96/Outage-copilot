@@ -7,6 +7,7 @@ const incidentSchema = new mongoose.Schema(
     serviceName: { type: String, required: true },
     severity: { type: String, enum: [SERVICE_STATUS.DOWN, SERVICE_STATUS.DEGRADED], required: true },
     status: { type: String, enum: Object.values(INCIDENT_STATUS), default: INCIDENT_STATUS.OPEN },
+    resolution: { type: String, enum: ['recovered', 'monitor_removed'], default: null },
     startedAt: { type: Date, default: Date.now },
     resolvedAt: { type: Date, default: null },
     lastError: { type: String, default: null },
