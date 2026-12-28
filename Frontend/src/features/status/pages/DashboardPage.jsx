@@ -6,6 +6,7 @@ import StatCard from '../../../components/ui/StatCard';
 import AlertBanner from '../components/AlertBanner';
 import ServiceList from '../components/ServiceList';
 import IncidentList from '../components/IncidentList';
+import ComposePanel from '../../emails/components/ComposePanel';
 import { formatTimeAgo } from '../../../utils/formatters';
 
 export default function DashboardPage() {
@@ -52,6 +53,10 @@ export default function DashboardPage() {
             <Panel title="Services"><ServiceList services={services} /></Panel>
             <Panel title="Incident history"><IncidentList incidents={incidents} /></Panel>
           </div>
+
+          <Panel title="Write an email (works even when Outlook is down)">
+            <ComposePanel />
+          </Panel>
 
           <p className="text-xs text-gray-400">
             Services are checked every minute and this page refreshes every 30 seconds.
