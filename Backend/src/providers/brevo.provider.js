@@ -2,22 +2,28 @@ import { config } from '../config/config.js';
 import { httpClient, HttpError } from '../utils/httpClient.js';
 import { AppError } from '../utils/AppError.js';
 
-const BREVO_SEND_URL = 'https://api.brevo.com/v3/smtp/email';
+const BREVO_SEND_URL = config.BREVO_SEND_URL;
 
-export const sendWithBrevo = async ({ to, subject, html, text }) => {
+const buildSender = (senderName) => ({
+  email: config.EMAIL_FROM_EMAIL,
+  name: senderName ? `${senderName} via ${config.EMAIL_FROM_NAME}` : config.EMAIL_FROM_NAME,
+});
+
+export const sendWithBrevo = async ({ to, subject, html, text, replyTo, senderName }) => {
   try {
     const data = await httpClient.post(
       BREVO_SEND_URL,
       {
-        sender: { email: config.EMAIL_FROM_EMAIL, name: config.EMAIL_FROM_NAME },
+        sender: buildSender(senderName),
         to: [{ email: to }],
+        ...(replyTo && { replyTo: { email: replyTo } }),
         subject,
         htmlContent: html,
         textContent: text,
       },
       {
         headers: { 'api-key': config.BREVO_API_KEY },
-        // Set retries to 1 to avoid multiple charges for the same email in case of transient errors
+        // Few retries: resending after a timeout can deliver a duplicate email
         retries: 1,
       }
     );

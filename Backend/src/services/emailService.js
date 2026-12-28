@@ -2,11 +2,12 @@ import { sendWithBrevo } from '../providers/brevo.provider.js';
 import { emailQueue } from '../queues/emailQueue.js';
 import { JOB_NAMES } from '../constants/queueNames.js';
 import { AppError } from '../utils/AppError.js';
-import { isValidEmail, isNonEmptyString } from '../utils/validators.js';
+import { isValidEmail, isNonEmptyString, toSafeDisplayName } from '../utils/validators.js';
 import { logger } from '../utils/logger.js';
 
-const validateEmail = ({ to, subject, html, text }) => {
+const validateEmail = ({ to, subject, html, text, replyTo }) => {
   if (!isValidEmail(to)) throw new AppError('Invalid recipient email', 400);
+  if (replyTo && !isValidEmail(replyTo)) throw new AppError('Invalid reply-to email', 400);
   if (!isNonEmptyString(subject)) throw new AppError('Subject is required', 400);
   if (!isNonEmptyString(html) && !isNonEmptyString(text)) {
     throw new AppError('Email body (html or text) is required', 400);
@@ -25,11 +26,16 @@ export const sendEmail = async (email) => {
 
 // this function is called by the controller to queue the email for sending
 // Adds the email to the queue. Controllers call this.
-export const queueEmail = async ({ to, subject, html, text, userId }) => {
-  const email = { to, subject, html, text };
+export const queueEmail = async ({ to, subject, html, text, replyTo, senderName, userId }) => {
+  const email = { to, subject, html, text, replyTo };
   validateEmail(email);
 
-  const job = await emailQueue.add(JOB_NAMES.SEND_EMAIL, { ...email, to: to.trim(), userId });
+  const job = await emailQueue.add(JOB_NAMES.SEND_EMAIL, {
+    ...email,
+    to: to.trim(),
+    senderName: toSafeDisplayName(senderName),
+    userId,
+  });
 
   logger.info(`Email queued for ${email.to} (job: ${job.id})`);
   return job;

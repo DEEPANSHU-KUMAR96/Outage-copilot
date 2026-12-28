@@ -3,8 +3,13 @@ import { sendSuccess } from '../utils/apiResponse.js';
 import { queueEmail, getEmailJobStatus } from '../services/emailService.js';
 
 export const createEmail = asyncHandler(async (req, res) => {
-  // userId comes after the spread so a client can't override it from the body
-  const job = await queueEmail({ ...req.body, userId: req.user.id });
+  // These come after the spread so a client can never override them from the body
+  const job = await queueEmail({
+    ...req.body,
+    replyTo: req.user.email,
+    senderName: req.user.name,
+    userId: req.user.id,
+  });
   sendSuccess(res, { jobId: job.id }, 'Email queued', 202);
 });
 

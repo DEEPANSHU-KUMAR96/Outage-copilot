@@ -51,6 +51,10 @@ if(!process.env.JWT_EXPIRES_IN){
     throw new Error('JWT_EXPIRES_IN is not defined in the environment variables');
 }
 
+if(!process.env.BREVO_SEND_URL){
+    throw new Error('BREVO_SEND_URL is not defined in the environment variables');
+}
+
 
 
 export const config ={
@@ -59,6 +63,7 @@ export const config ={
     REDIS_URL: process.env.REDIS_URL || 'redis://default:6379',
     CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
     BREVO_API_KEY: process.env.BREVO_API_KEY || '',
+    BREVO_SEND_URL: process.env.BREVO_SEND_URL || '',
     EMAIL_FROM_EMAIL: process.env.EMAIL_FROM_EMAIL || 'noreply@outagecopilot.com',
     EMAIL_FROM_NAME: process.env.EMAIL_FROM_NAME || 'Outage Copilot',
     statusCheckIntervalMs: Number(process.env.STATUS_CHECK_INTERVAL_MS) || 60000,
