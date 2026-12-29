@@ -24,13 +24,13 @@ export default function DraftGenerator({ onDraft }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <Textarea
         id="situation"
         name="situation"
         label="What should the email say?"
         placeholder="Outlook is down. Tell my client Rahul I will reply in 3 hours."
-        rows={3}
+        rows={5}
         maxLength={MAX_SITUATION_LENGTH}
         value={form.situation}
         onChange={handleChange}
@@ -42,10 +42,17 @@ export default function DraftGenerator({ onDraft }) {
         <Select id="language" name="language" label="Language" options={DRAFT_LANGUAGES} value={form.language} onChange={handleChange} />
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && (
+        <p className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+          {error}
+        </p>
+      )}
 
       <Button type="submit" variant="secondary" disabled={isGenerating}>
-        {isGenerating ? 'Writing draft...' : 'Generate draft'}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-4 w-4 text-[#F5B700]" aria-hidden="true">
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+        </svg>
+        <span>{isGenerating ? 'Writing draft...' : 'Generate draft'}</span>
       </Button>
     </form>
   );
