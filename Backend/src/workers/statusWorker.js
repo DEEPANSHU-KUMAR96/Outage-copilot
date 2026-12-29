@@ -3,6 +3,7 @@ import { redis } from '../config/redis.js';
 import { QUEUE_NAMES } from '../constants/queueNames.js';
 import { checkAllServices } from '../services/statusService.js';
 import { sendIncidentAlerts } from '../services/alertService.js';
+import { broadcastStatusUpdate } from '../sockets/socket.js';
 import { logger } from '../utils/logger.js';
 
 const processStatusJob = async () => {
@@ -14,6 +15,7 @@ const processStatusJob = async () => {
   });
 
   await sendIncidentAlerts(events);
+  broadcastStatusUpdate();
 
   return { changes: events.length };
 };

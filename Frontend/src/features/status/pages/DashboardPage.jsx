@@ -1,5 +1,7 @@
 import { useAuth } from '../../auth/hook/useAuth';
 import { useStatusDashboard } from '../hook/useStatusDashboard';
+import { useRealtime } from '../../realtime/hook/useRealtime';
+import LiveBadge from '../../realtime/components/LiveBadge';
 import Panel from '../../../components/ui/Panel';
 import StatCard from '../../../components/ui/StatCard';
 import AlertBanner from '../components/AlertBanner';
@@ -11,7 +13,10 @@ import { formatTimeAgo } from '../../../utils/formatters';
 
 export default function DashboardPage() {
   const { user, logout } = useAuth();
-  const { services, incidents, openIncidents, stats, hasLoaded, error } = useStatusDashboard();
+  const { isConnected } = useRealtime();
+  const { services, incidents, openIncidents, stats, hasLoaded, error } = useStatusDashboard({
+    isLive: isConnected,
+  });
 
   const onlinePct = stats.total ? Math.round((stats.up / stats.total) * 100) : 100;
   const userInitial = user?.name?.trim()?.[0]?.toUpperCase() || 'U';
@@ -33,6 +38,9 @@ export default function DashboardPage() {
             <h1 className="text-base font-bold tracking-tight text-white">
               Outage <span className="font-semibold text-[#F5B700]">Copilot</span>
             </h1>
+            <div className="ml-1 rounded-full border border-white/10 bg-[#111216] px-2.5 py-1">
+              <LiveBadge isConnected={isConnected} />
+            </div>
           </div>
 
           <div className="flex shrink-0 items-center gap-2">

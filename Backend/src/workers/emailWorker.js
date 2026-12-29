@@ -1,4 +1,5 @@
 import { Worker, UnrecoverableError } from 'bullmq';
+import { notifyEmailJob } from '../sockets/socket.js';
 import { redis } from '../config/redis.js';
 import { QUEUE_NAMES } from '../constants/queueNames.js';
 import { sendEmail } from '../services/emailService.js';
@@ -22,14 +23,18 @@ export const startEmailWorker = () => {
     concurrency: 5,
   });
 
-  worker.on('completed', (job) => logger.info(`Email job ${job.id} completed`));
+  worker.on('completed', (job) => {
+    logger.info(`Email job ${job.id} completed`);
+    notifyEmailJob(job.data.userId, job.id);
+  });
 
-  worker.on('failed', (job, error) =>
+  worker.on('failed', (job, error) => {
     logger.error(
       `Email job ${job?.id} failed (attempt ${job?.attemptsMade}/${job?.opts.attempts}): ${error.message}`
-    )
-  );
-
+    );
+    if (job) notifyEmailJob(job.data.userId, job.id);
+  });
+  
   worker.on('error', (error) => logger.error(`Email worker error: ${error.message}`));
 
   logger.info('Email worker started');

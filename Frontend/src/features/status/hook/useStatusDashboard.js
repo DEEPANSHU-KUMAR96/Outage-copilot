@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { usePolling } from '../../../hooks/usePolling';
-import { POLL_INTERVAL_MS } from '../../../constants/status';
+import { POLL_INTERVAL_MS, LIVE_POLL_INTERVAL_MS } from '../../../constants/status';
 import {
   fetchDashboard,
   selectServices,
@@ -29,11 +29,11 @@ const buildStats = (services, openIncidents) => {
   };
 };
 
-export const useStatusDashboard = () => {
+export const useStatusDashboard = ({ isLive = false } = {}) => {
   const dispatch = useDispatch();
   const refresh = useCallback(() => dispatch(fetchDashboard()), [dispatch]);
 
-  usePolling(refresh, POLL_INTERVAL_MS);
+  usePolling(refresh, isLive ? LIVE_POLL_INTERVAL_MS : POLL_INTERVAL_MS);
 
   const services = useSelector(selectServices);
   const incidents = useSelector(selectIncidents);

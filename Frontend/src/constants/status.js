@@ -28,3 +28,6 @@ const UNKNOWN_STYLE = {
 
 // Single place that decides how a status looks, with a safe fallback
 export const getStatusStyle = (status) => STATUS_STYLES[status] ?? UNKNOWN_STYLE;
+
+// With a live socket, polling is only a safety net
+export const LIVE_POLL_INTERVAL_MS = 120000;
