@@ -6,13 +6,21 @@ import { logger } from '../utils/logger.js';
 
 const DASHBOARD_ROOM = 'dashboard';
 const userRoom = (userId) => `user:${userId}`;
+const getCookieToken = (cookieHeader = '') =>
+  cookieHeader
+    .split(';')
+    .map((cookie) => cookie.trim())
+    .find((cookie) => cookie.startsWith('token='))
+    ?.slice('token='.length);
 
 let io = null;
 
-// Same JWT check as the REST API. Nobody gets a socket without a valid token.
+// Use the same HttpOnly session cookie as the REST API; retain auth.token support for clients
+// that explicitly provide a bearer token during the Socket.IO handshake.
 const authenticate = async (socket, next) => {
   try {
-    const token = socket.handshake.auth?.token;
+    const token =
+      socket.handshake.auth?.token || getCookieToken(socket.handshake.headers.cookie);
     if (!token) return next(new Error('Authentication required'));
 
     socket.data.user = toPublicUser(await getUserFromToken(token));
