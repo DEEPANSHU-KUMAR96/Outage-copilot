@@ -27,30 +27,33 @@ export default function DashboardPage() {
     >
       <div className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-6 lg:px-8">
         {/* Top Header */}
-        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5B700] text-zinc-950 shadow-sm">
-              <BrandLogoIcon className="h-4.5 w-4.5" />
-            </div>
-            <h1 className="text-base font-semibold tracking-tight text-white">
-              Outage <span className="font-normal text-[#F5B700]">Copilot</span>
+        <header className="flex items-center justify-between gap-3 border-b border-white/[0.06] pb-4">
+          <div className="flex shrink-0 items-center gap-2.5">
+            <BrandLogoIcon className="h-8 w-8 shrink-0" />
+            <h1 className="text-base font-bold tracking-tight text-white">
+              Outage <span className="font-semibold text-[#F5B700]">Copilot</span>
             </h1>
           </div>
 
-          <div className="flex items-center gap-2.5">
-            <div className="flex items-center gap-2 rounded-full border border-white/10 bg-[#111216] py-1 pl-1.5 pr-3 text-xs font-medium text-zinc-200">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F5B700] text-[11px] font-bold text-zinc-950">
+          <div className="flex shrink-0 items-center gap-2">
+            <div
+              title={user.name}
+              className="flex h-9 items-center gap-2 rounded-full border border-white/10 bg-[#111216] p-1 sm:pl-1.5 sm:pr-3"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F5B700] text-xs font-bold text-zinc-950">
                 {userInitial}
               </span>
-              <span className="max-w-[140px] truncate">{user.name}</span>
+              <span className="hidden max-w-[150px] truncate text-xs font-medium capitalize text-zinc-200 sm:inline">
+                {user.name}
+              </span>
             </div>
 
             <button
               type="button"
               onClick={logout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/10 bg-[#111216] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:bg-white/[0.06]"
+              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-[#111216] px-3 text-xs font-medium text-zinc-200 transition hover:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-white/20"
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-3.5 w-3.5 text-zinc-400" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
                 <polyline points="16 17 21 12 16 7" />
                 <line x1="21" y1="12" x2="9" y2="12" />

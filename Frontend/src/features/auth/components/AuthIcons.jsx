@@ -1,8 +1,30 @@
-export function BrandLogoIcon({ className = 'h-5 w-5' }) {
+export function BrandLogoIcon({ className = 'h-8 w-8' }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      <path d="M8.5 12h2l1.5-2.5 2 5 1.5-2.5h1" />
+    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
+      <rect width="64" height="64" rx="16" fill="#0A0B0E" />
+      <rect
+        x="1"
+        y="1"
+        width="62"
+        height="62"
+        rx="15"
+        stroke="white"
+        strokeOpacity="0.12"
+        strokeWidth="2"
+      />
+      <path
+        d="M19.5 43.5A17.5 17.5 0 1 1 48.5 27.5"
+        stroke="#F7D782"
+        strokeWidth="4.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M39.5 24.5A10.5 10.5 0 1 1 24.5 39.5"
+        stroke="#D9B664"
+        strokeWidth="4.25"
+        strokeLinecap="round"
+      />
+      <circle cx="32" cy="32" r="4.25" fill="#F5B700" />
     </svg>
   );
 }

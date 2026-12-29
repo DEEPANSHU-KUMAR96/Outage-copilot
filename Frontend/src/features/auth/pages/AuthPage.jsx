@@ -49,11 +49,9 @@ export default function AuthPage({ mode }) {
       {/* Top Bar */}
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F5B700] text-zinc-950 shadow-sm">
-            <BrandLogoIcon className="h-4.5 w-4.5" />
-          </div>
-          <span className="text-base font-semibold tracking-tight text-white">
-            Outage <span className="font-normal text-zinc-300">Copilot</span>
+          <BrandLogoIcon className="h-8 w-8 shrink-0" />
+          <span className="text-base font-bold tracking-tight text-white">
+            Outage <span className="font-semibold text-[#F5B700]">Copilot</span>
           </span>
         </div>
 
