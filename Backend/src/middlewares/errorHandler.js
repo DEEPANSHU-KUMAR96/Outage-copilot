@@ -1,4 +1,4 @@
-import {config} from '../config/config.js';
+import { config } from '../config/config.js';
 import { logger } from '../utils/logger.js';
 import { sendError } from '../utils/apiResponse.js';
 
@@ -17,7 +17,9 @@ export const errorHandler = (err, req, res, next) => {
   }
 
   const message =
-    statusCode === 500 && isProduction ? 'Internal server error' : err.message;
+    statusCode === 500 && config.NODE_ENV === 'production'
+      ? 'Internal server error'
+      : err.message;
 
   sendError(res, message, statusCode);
 };

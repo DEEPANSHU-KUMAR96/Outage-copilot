@@ -1,6 +1,6 @@
 import { MONITORED_SERVICES, CONTROL_URL } from '../config/services.js';
 import { httpCheck } from '../checks/httpCheck.js';
-import { ServiceStatus } from '../models/ServiceStatus.js';
+import { ServiceStatus } from '../models/serviceStatus.js';
 import { Incident } from '../models/incident.js';
 import { SERVICE_STATUS, INCIDENT_STATUS } from '../constants/statuses.js';
 import { logger } from '../utils/logger.js';

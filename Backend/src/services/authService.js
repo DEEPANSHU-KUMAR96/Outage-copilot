@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { config } from '../config/config.js';
-import User  from '../models/User.js';
+import User from '../models/user.js';
 import { AppError } from '../utils/AppError.js';
 import { isValidEmail, isStringWithin } from '../utils/validators.js';
 

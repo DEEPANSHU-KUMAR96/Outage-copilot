@@ -64,7 +64,7 @@ if (!process.env.BREVO_SEND_URL) {
 }
 
 export const config = {
-  PORT: process.env.PORT || 8000,
+  PORT: Number(process.env.PORT) || 8000,
   MONGO_URI: process.env.MONGO_URI,
   REDIS_URL: process.env.REDIS_URL || "redis://default:6379",
   CLIENT_URL: process.env.CLIENT_URL || "http://localhost:5173",
