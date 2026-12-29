@@ -6,14 +6,15 @@ import Textarea from "../../../components/ui/Textarea";
 
 const PLACEHOLDER_PATTERN = /\[[^\]]+\]/;
 
-export default function EmailForm({ fields, onChange }) {
+export default function EmailForm({ fields, onChange, onReset }) {
   const { user } = useAuth();
   const { isSending, error, send } = useSendEmail();
   const hasPlaceholder = PLACEHOLDER_PATTERN.test(fields.body);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    send({ to: fields.to, subject: fields.subject, text: fields.body });
+    const result = await send({ to: fields.to, subject: fields.subject, text: fields.body });
+    if (!result.error) onReset?.();
   };
 
   return (
