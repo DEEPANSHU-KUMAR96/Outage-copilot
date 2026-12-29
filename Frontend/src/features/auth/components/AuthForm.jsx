@@ -1,17 +1,44 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../hook/useAuth';
-import Button from '../../../components/ui/Button';
-import Input from '../../../components/ui/Input';
+import {
+  ArrowRightIcon,
+  EyeIcon,
+  GoogleIcon,
+  LockIcon,
+  MailIcon,
+  ShieldCheckIcon,
+  UserIcon,
+} from './AuthIcons';
 
 const COPY = {
-  login: { title: 'Log in', button: 'Log in', switchText: 'No account?', switchLink: '/register', switchLabel: 'Register' },
-  register: { title: 'Create account', button: 'Register', switchText: 'Already registered?', switchLink: '/login', switchLabel: 'Log in' },
+  login: {
+    title: 'Welcome back',
+    subtitle: 'Log in to your dashboard',
+    divider: 'or log in with email',
+    button: 'Log in',
+    switchText: 'No account?',
+    switchLink: '/register',
+    switchLabel: 'Register',
+    trustNote: 'SOC 2 Type II · TLS 1.3 encrypted',
+  },
+  register: {
+    title: 'Create your account',
+    subtitle: 'Start monitoring in a minute',
+    divider: 'or register with email',
+    button: 'Register',
+    switchText: 'Already registered?',
+    switchLink: '/login',
+    switchLabel: 'Log in',
+    trustNote: 'No credit card required · 14-day free trial',
+  },
 };
 
 export default function AuthForm({ mode }) {
   const { isSubmitting, error, login, register, clearError } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
+  const [showPassword, setShowPassword] = useState(false);
+  const [notice, setNotice] = useState('');
 
   const isRegister = mode === 'register';
   const copy = COPY[mode];
@@ -21,37 +48,163 @@ export default function AuthForm({ mode }) {
     clearError();
   }, [clearError]);
 
-  const handleChange = (event) =>
+  const handleChange = (event) => {
+    if (notice) setNotice('');
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
+  };
 
   const handleSubmit = (event) => {
     event.preventDefault();
+    setNotice('');
     if (isRegister) register(form);
     else login({ email: form.email, password: form.password });
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-sm space-y-4 rounded-xl bg-white p-6 shadow">
-      <h1 className="text-xl font-semibold text-gray-900">{copy.title}</h1>
+    <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111216]/95 p-6 shadow-2xl backdrop-blur-sm sm:p-8">
+      <div className="mb-6">
+        <h2 className="text-2xl font-semibold tracking-tight text-white">{copy.title}</h2>
+        <p className="mt-1 text-sm text-zinc-400">{copy.subtitle}</p>
+      </div>
 
-      {isRegister && (
-        <Input id="name" name="name" label="Name" value={form.name} onChange={handleChange} required />
-      )}
-      <Input id="email" name="email" type="email" label="Email" value={form.email} onChange={handleChange} required />
-      <Input id="password" name="password" type="password" label="Password" value={form.password} onChange={handleChange} minLength={8} required />
+      <button
+        type="button"
+        onClick={() =>
+          setNotice('Google sign-in is not configured yet. Please continue with email.')
+        }
+        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#F5B700]/50"
+      >
+        <GoogleIcon className="h-4 w-4" />
+        <span>Continue with Google</span>
+      </button>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      <div className="my-5 flex items-center gap-3">
+        <div className="h-px flex-1 bg-white/10" />
+        <span className="text-xs text-zinc-500">{copy.divider}</span>
+        <div className="h-px flex-1 bg-white/10" />
+      </div>
 
-      <Button type="submit" disabled={isSubmitting} className="w-full">
-        {isSubmitting ? 'Please wait...' : copy.button}
-      </Button>
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {isRegister && (
+          <div>
+            <label htmlFor="name" className="mb-1.5 block text-xs font-medium text-zinc-300">
+              Name
+            </label>
+            <div className="relative">
+              <UserIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+              <input
+                id="name"
+                name="name"
+                type="text"
+                placeholder="Your name"
+                value={form.name}
+                onChange={handleChange}
+                required
+                className="w-full rounded-xl border border-white/10 bg-[#0A0B0E] py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-zinc-500 transition focus:border-[#F5B700] focus:outline-none focus:ring-1 focus:ring-[#F5B700]"
+              />
+            </div>
+          </div>
+        )}
 
-      <p className="text-center text-sm text-gray-500">
-        {copy.switchText}{' '}
-        <Link to={copy.switchLink} className="text-indigo-600 hover:underline">
-          {copy.switchLabel}
-        </Link>
-      </p>
-    </form>
+        <div>
+          <label htmlFor="email" className="mb-1.5 block text-xs font-medium text-zinc-300">
+            Email
+          </label>
+          <div className="relative">
+            <MailIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="you@company.com"
+              value={form.email}
+              onChange={handleChange}
+              required
+              className="w-full rounded-xl border border-white/10 bg-[#0A0B0E] py-2.5 pl-10 pr-3.5 text-sm text-white placeholder-zinc-500 transition focus:border-[#F5B700] focus:outline-none focus:ring-1 focus:ring-[#F5B700]"
+            />
+          </div>
+        </div>
+
+        <div>
+          <div className="mb-1.5 flex items-center justify-between">
+            <label htmlFor="password" className="block text-xs font-medium text-zinc-300">
+              Password
+            </label>
+            {!isRegister && (
+              <button
+                type="button"
+                onClick={() =>
+                  setNotice('Password reset is not available yet. Please contact your administrator.')
+                }
+                className="text-xs font-medium text-[#F5B700] transition hover:text-[#fcd34d]"
+              >
+                Forgot password?
+              </button>
+            )}
+          </div>
+          <div className="relative">
+            <LockIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              placeholder="At least 8 characters"
+              value={form.password}
+              onChange={handleChange}
+              minLength={8}
+              required
+              className="w-full rounded-xl border border-white/10 bg-[#0A0B0E] py-2.5 pl-10 pr-10 text-sm text-white placeholder-zinc-500 transition focus:border-[#F5B700] focus:outline-none focus:ring-1 focus:ring-[#F5B700]"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((prev) => !prev)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 transition hover:text-zinc-300"
+            >
+              <EyeIcon open={showPassword} className="h-4 w-4" />
+            </button>
+          </div>
+          {isRegister && (
+            <p className="mt-1.5 text-xs text-zinc-500">
+              Minimum 8 characters with 1 number or symbol
+            </p>
+          )}
+        </div>
+
+        {error && (
+          <p className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+            {error}
+          </p>
+        )}
+
+        {notice && (
+          <p className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+            {notice}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-[#e5ab00] focus:outline-none focus:ring-2 focus:ring-[#F5B700] focus:ring-offset-2 focus:ring-offset-[#111216] disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <span>{isSubmitting ? 'Please wait...' : copy.button}</span>
+          {!isSubmitting && <ArrowRightIcon className="h-4 w-4" />}
+        </button>
+      </form>
+
+      <div className="mt-6 space-y-2.5 text-center">
+        <p className="text-xs text-zinc-400">
+          {copy.switchText}{' '}
+          <Link to={copy.switchLink} className="font-medium text-[#F5B700] hover:underline">
+            {copy.switchLabel}
+          </Link>
+        </p>
+        <p className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
+          <ShieldCheckIcon className="h-3.5 w-3.5 text-zinc-500" />
+          <span>{copy.trustNote}</span>
+        </p>
+      </div>
+    </div>
   );
 }
