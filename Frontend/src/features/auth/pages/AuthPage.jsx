@@ -1,4 +1,4 @@
-import { Navigate } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../hook/useAuth';
 import AuthForm from '../components/AuthForm';
 import {
@@ -118,9 +118,9 @@ export default function AuthPage({ mode }) {
       <footer className="mx-auto flex w-full max-w-6xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-zinc-500 sm:flex-row sm:px-6 lg:px-8">
         <p>© 2026 Outage Copilot Inc.</p>
         <div className="flex items-center gap-5">
-          <span className="cursor-default transition hover:text-zinc-300">Status</span>
-          <span className="cursor-default transition hover:text-zinc-300">Security</span>
-          <span className="cursor-default transition hover:text-zinc-300">Privacy</span>
+          <Link to="/status" className="transition hover:text-zinc-300">Status</Link>
+          <Link to="/security" className="transition hover:text-zinc-300">Security</Link>
+          <Link to="/privacy" className="transition hover:text-zinc-300">Privacy</Link>
         </div>
       </footer>
     </div>

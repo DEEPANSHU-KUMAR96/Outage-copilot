@@ -7,7 +7,6 @@ import {
   GoogleIcon,
   LockIcon,
   MailIcon,
-  ShieldCheckIcon,
   UserIcon,
 } from './AuthIcons';
 
@@ -20,7 +19,6 @@ const COPY = {
     switchText: 'No account?',
     switchLink: '/register',
     switchLabel: 'Register',
-    trustNote: 'SOC 2 Type II · TLS 1.3 encrypted',
   },
   register: {
     title: 'Create your account',
@@ -30,7 +28,6 @@ const COPY = {
     switchText: 'Already registered?',
     switchLink: '/login',
     switchLabel: 'Log in',
-    trustNote: 'No credit card required · 14-day free trial',
   },
 };
 
@@ -193,16 +190,12 @@ export default function AuthForm({ mode }) {
         </button>
       </form>
 
-      <div className="mt-6 space-y-2.5 text-center">
+      <div className="mt-6 text-center">
         <p className="text-xs text-zinc-400">
           {copy.switchText}{' '}
           <Link to={copy.switchLink} className="font-medium text-[#F5B700] hover:underline">
             {copy.switchLabel}
           </Link>
-        </p>
-        <p className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
-          <ShieldCheckIcon className="h-3.5 w-3.5 text-zinc-500" />
-          <span>{copy.trustNote}</span>
         </p>
       </div>
     </div>

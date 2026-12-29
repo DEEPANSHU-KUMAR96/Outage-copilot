@@ -29,7 +29,7 @@ export default function DraftGenerator({ onDraft }) {
         id="situation"
         name="situation"
         label="What should the email say?"
-        placeholder="Outlook is down. Tell my client Rahul I will reply in 3 hours."
+        placeholder="Outlook is temporarily unavailable. Let the client know I will respond within 3 hours."
         rows={5}
         maxLength={MAX_SITUATION_LENGTH}
         value={form.situation}

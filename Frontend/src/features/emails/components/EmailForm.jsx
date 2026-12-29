@@ -25,7 +25,7 @@ export default function EmailForm({ fields, onChange, onReset }) {
           name="to"
           type="email"
           label="To"
-          placeholder="rahul@client.com"
+          placeholder="client@company.com"
           value={fields.to}
           onChange={onChange}
           required
