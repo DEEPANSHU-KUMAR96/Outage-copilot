@@ -1,12 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { GoogleLogin } from '@react-oauth/google';
+import { GoogleLogin, useGoogleOAuth } from '@react-oauth/google';
 import { useAuth } from '../hook/useAuth';
 import { GOOGLE_CLIENT_ID } from '../../../config/env';
 import {
   ArrowRightIcon,
   EyeIcon,
-  GoogleIcon,
   LockIcon,
   MailIcon,
   UserIcon,
@@ -32,6 +31,59 @@ const COPY = {
     switchLabel: 'Log in',
   },
 };
+
+function GoogleSignInButton({ isSubmitting, onCredential, onError }) {
+  const { scriptLoadedSuccessfully } = useGoogleOAuth();
+  const containerRef = useRef(null);
+  const [buttonWidth, setButtonWidth] = useState(320);
+
+  // Keep Google's official button width matched to the card across mobile and desktop
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return undefined;
+
+    const updateWidth = () => {
+      const next = Math.min(Math.max(Math.floor(el.clientWidth), 220), 384);
+      setButtonWidth((prev) => (prev === next ? prev : next));
+    };
+
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={containerRef}
+      className={`flex min-h-[44px] w-full items-center justify-center ${
+        isSubmitting ? 'pointer-events-none opacity-60' : ''
+      }`}
+    >
+      {scriptLoadedSuccessfully ? (
+        <GoogleLogin
+          key={buttonWidth}
+          onSuccess={(response) => {
+            if (!response?.credential || isSubmitting) return;
+            onCredential(response.credential);
+          }}
+          onError={onError}
+          theme="filled_black"
+          text="continue_with"
+          shape="rectangular"
+          size="large"
+          logo_alignment="left"
+          width={buttonWidth}
+        />
+      ) : (
+        <div
+          aria-label="Loading Google sign-in"
+          className="h-[40px] w-full animate-pulse rounded-md border border-white/10 bg-white/[0.04]"
+        />
+      )}
+    </div>
+  );
+}
 
 export default function AuthForm({ mode }) {
   const { isSubmitting, error, login, register, googleLogin, clearError } = useAuth();
@@ -67,40 +119,15 @@ export default function AuthForm({ mode }) {
       </div>
 
       {GOOGLE_CLIENT_ID ? (
-        <div className="group relative w-full cursor-pointer overflow-hidden rounded-xl">
-          <div
-            aria-hidden="true"
-            className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition group-hover:bg-white/[0.08]"
-          >
-            <GoogleIcon className="h-4 w-4" />
-            <span>Continue with Google</span>
-          </div>
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 [&>div]:w-full [&>iframe]:!w-full">
-            <GoogleLogin
-              onSuccess={(response) => {
-                setNotice('');
-                googleLogin(response.credential);
-              }}
-              onError={() => setNotice('Google sign-in was cancelled or unavailable.')}
-              text="continue_with"
-              shape="rectangular"
-              size="large"
-              width="400"
-            />
-          </div>
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() =>
-            setNotice('Google sign-in is not configured yet. Please continue with email.')
-          }
-          className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#F5B700]/50"
-        >
-          <GoogleIcon className="h-4 w-4" />
-          <span>Continue with Google</span>
-        </button>
-      )}
+        <GoogleSignInButton
+          isSubmitting={isSubmitting}
+          onCredential={(credential) => {
+            setNotice('');
+            googleLogin(credential);
+          }}
+          onError={() => setNotice('Google sign-in was cancelled or unavailable.')}
+        />
+      ) : null}
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-white/10" />
