@@ -67,7 +67,7 @@ export default function AuthForm({ mode }) {
       </div>
 
       {GOOGLE_CLIENT_ID ? (
-        <div className="group relative w-full overflow-hidden rounded-xl">
+        <div className="group relative w-full cursor-pointer overflow-hidden rounded-xl">
           <div
             aria-hidden="true"
             className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition group-hover:bg-white/[0.08]"
@@ -95,7 +95,7 @@ export default function AuthForm({ mode }) {
           onClick={() =>
             setNotice('Google sign-in is not configured yet. Please continue with email.')
           }
-          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#F5B700]/50"
+          className="flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#F5B700]/50"
         >
           <GoogleIcon className="h-4 w-4" />
           <span>Continue with Google</span>
@@ -160,7 +160,7 @@ export default function AuthForm({ mode }) {
                 onClick={() =>
                   setNotice('Password reset is not available yet. Please contact your administrator.')
                 }
-                className="text-xs font-medium text-[#F5B700] transition hover:text-[#fcd34d]"
+                className="cursor-pointer text-xs font-medium text-[#F5B700] transition hover:text-[#fcd34d]"
               >
                 Forgot password?
               </button>
@@ -183,7 +183,7 @@ export default function AuthForm({ mode }) {
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-zinc-500 transition hover:text-zinc-300"
+              className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-zinc-500 transition hover:text-zinc-300"
             >
               <EyeIcon open={showPassword} className="h-4 w-4" />
             </button>
@@ -210,7 +210,7 @@ export default function AuthForm({ mode }) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1 flex w-full items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-[#e5ab00] focus:outline-none focus:ring-2 focus:ring-[#F5B700] focus:ring-offset-2 focus:ring-offset-[#111216] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-1 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#F5B700] px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-[#e5ab00] focus:outline-none focus:ring-2 focus:ring-[#F5B700] focus:ring-offset-2 focus:ring-offset-[#111216] disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span>{isSubmitting ? 'Please wait...' : copy.button}</span>
           {!isSubmitting && <ArrowRightIcon className="h-4 w-4" />}

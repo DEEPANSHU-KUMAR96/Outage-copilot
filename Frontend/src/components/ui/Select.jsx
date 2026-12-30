@@ -9,7 +9,7 @@ export default function Select({ label, id, options, className = '', ...props })
       <div className="relative">
         <select
           id={id}
-          className={`w-full appearance-none rounded-xl border border-white/10 bg-[#0A0B0E] py-2.5 pl-3.5 pr-9 text-sm text-white outline-none transition focus:border-[#F5B700] focus:ring-1 focus:ring-[#F5B700] ${className}`}
+          className={`w-full cursor-pointer appearance-none rounded-xl border border-white/10 bg-[#0A0B0E] py-2.5 pl-3.5 pr-9 text-sm text-white outline-none transition focus:border-[#F5B700] focus:ring-1 focus:ring-[#F5B700] ${className}`}
           {...props}
         >
           {options.map((option) => (

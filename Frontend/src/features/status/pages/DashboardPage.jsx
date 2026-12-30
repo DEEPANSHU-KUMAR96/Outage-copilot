@@ -59,7 +59,7 @@ export default function DashboardPage() {
             <button
               type="button"
               onClick={logout}
-              className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-[#111216] px-3 text-xs font-medium text-zinc-200 transition hover:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-white/20"
+              className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-xl border border-white/10 bg-[#111216] px-3 text-xs font-medium text-zinc-200 transition hover:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-white/20"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" className="h-3.5 w-3.5 shrink-0 text-zinc-400" aria-hidden="true">
                 <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
