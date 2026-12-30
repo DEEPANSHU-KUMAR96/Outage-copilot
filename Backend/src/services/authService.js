@@ -16,7 +16,7 @@ const normalizeEmail = (email) => email.trim().toLowerCase();
 
 export const toPublicUser = (user) => ({ id: user.id, name: user.name, email: user.email });
 
-const signToken = (user) =>
+export const signToken = (user) =>
   jwt.sign({ sub: user.id }, config.JWT_SECRET, {
     algorithm: 'HS256',
     expiresIn: config.JWT_EXPIRES_IN,

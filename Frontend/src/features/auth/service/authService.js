@@ -9,6 +9,7 @@ const saveTokenIfPresent = (data) => {
 };
 
 export const authService = {
+  googleLogin: async (credential) => saveTokenIfPresent(await api.post('/auth/google', { credential })),
   login: async (credentials) => saveTokenIfPresent(await api.post('/auth/login', credentials)),
   register: async (details) => saveTokenIfPresent(await api.post('/auth/register', details)),
   getMe: async () => saveTokenIfPresent(await api.get('/auth/me')),

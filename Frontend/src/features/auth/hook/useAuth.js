@@ -9,6 +9,7 @@ import {
   selectIsInitializing,
   selectIsSubmitting,
   selectAuthError,
+  googleLogin,
 } from '../state/authSlice';
 
 export const useAuth = () => {
@@ -22,6 +23,7 @@ export const useAuth = () => {
     login: useCallback((credentials) => dispatch(loginUser(credentials)), [dispatch]),
     register: useCallback((details) => dispatch(registerUser(details)), [dispatch]),
     logout: useCallback(() => dispatch(logout()), [dispatch]),
+    googleLogin: useCallback((credential) => dispatch(googleLogin(credential)), [dispatch]),
     clearError: useCallback(() => dispatch(clearAuthError()), [dispatch]),
   };
 };

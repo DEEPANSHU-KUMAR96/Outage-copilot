@@ -82,5 +82,9 @@ export const config = {
   GROQ_MODEL: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
   JWT_SECRET: process.env.JWT_SECRET || "default-secret",
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || "1h",
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || "",
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || "",
+  GOOGLE_CALLBACK_URL:
+    process.env.GOOGLE_CALLBACK_URL || "http://localhost:8000/api/auth/google/callback",
   NODE_ENV: process.env.NODE_ENV || "development",
 };

@@ -11,6 +11,7 @@ const createAuthThunk = (type, serviceCall) =>
     }
   });
 
+export const googleLogin = createAuthThunk('auth/google', authService.googleLogin);
 export const loginUser = createAuthThunk('auth/login', authService.login);
 export const registerUser = createAuthThunk('auth/register', authService.register);
 export const restoreSession = createAuthThunk('auth/restore', authService.getMe);
@@ -43,15 +44,15 @@ const authSlice = createSlice({
       .addCase(logout.fulfilled, (state) => {
         state.user = null;
       })
-      .addMatcher(isAnyOf(loginUser.pending, registerUser.pending), (state) => {
+      .addMatcher(isAnyOf(loginUser.pending, registerUser.pending, googleLogin.pending ), (state) => {
         state.isSubmitting = true;
         state.error = null;
       })
-      .addMatcher(isAnyOf(loginUser.fulfilled, registerUser.fulfilled), (state, action) => {
+      .addMatcher(isAnyOf(loginUser.fulfilled, registerUser.fulfilled, googleLogin.fulfilled), (state, action) => {
         state.isSubmitting = false;
         state.user = action.payload;
       })
-      .addMatcher(isAnyOf(loginUser.rejected, registerUser.rejected), (state, action) => {
+      .addMatcher(isAnyOf(loginUser.rejected, registerUser.rejected, googleLogin.rejected), (state, action) => {
         state.isSubmitting = false;
         state.error = action.payload || 'Something went wrong';
       });

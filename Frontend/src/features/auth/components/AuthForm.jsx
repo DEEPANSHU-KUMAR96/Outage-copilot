@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { GoogleLogin } from '@react-oauth/google';
 import { useAuth } from '../hook/useAuth';
+import { GOOGLE_CLIENT_ID } from '../../../config/env';
 import {
   ArrowRightIcon,
   EyeIcon,
@@ -32,7 +34,7 @@ const COPY = {
 };
 
 export default function AuthForm({ mode }) {
-  const { isSubmitting, error, login, register, clearError } = useAuth();
+  const { isSubmitting, error, login, register, googleLogin, clearError } = useAuth();
   const [form, setForm] = useState({ name: '', email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
   const [notice, setNotice] = useState('');
@@ -64,16 +66,41 @@ export default function AuthForm({ mode }) {
         <p className="mt-1 text-sm text-zinc-400">{copy.subtitle}</p>
       </div>
 
-      <button
-        type="button"
-        onClick={() =>
-          setNotice('Google sign-in is not configured yet. Please continue with email.')
-        }
-        className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#F5B700]/50"
-      >
-        <GoogleIcon className="h-4 w-4" />
-        <span>Continue with Google</span>
-      </button>
+      {GOOGLE_CLIENT_ID ? (
+        <div className="group relative w-full overflow-hidden rounded-xl">
+          <div
+            aria-hidden="true"
+            className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition group-hover:bg-white/[0.08]"
+          >
+            <GoogleIcon className="h-4 w-4" />
+            <span>Continue with Google</span>
+          </div>
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 [&>div]:w-full [&>iframe]:!w-full">
+            <GoogleLogin
+              onSuccess={(response) => {
+                setNotice('');
+                googleLogin(response.credential);
+              }}
+              onError={() => setNotice('Google sign-in was cancelled or unavailable.')}
+              text="continue_with"
+              shape="rectangular"
+              size="large"
+              width="400"
+            />
+          </div>
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() =>
+            setNotice('Google sign-in is not configured yet. Please continue with email.')
+          }
+          className="flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-white/[0.08] focus:outline-none focus:ring-2 focus:ring-[#F5B700]/50"
+        >
+          <GoogleIcon className="h-4 w-4" />
+          <span>Continue with Google</span>
+        </button>
+      )}
 
       <div className="my-5 flex items-center gap-3">
         <div className="h-px flex-1 bg-white/10" />

@@ -3,6 +3,8 @@ import { sendSuccess } from '../utils/apiResponse.js';
 import { registerUser, loginUser } from '../services/authService.js';
 import jwt from 'jsonwebtoken';
 
+import { loginWithGoogle } from '../services/googleAuthService.js';
+
 const getAuthCookieOptions = (req) => {
   const forwardedProtocol = req.headers['x-forwarded-proto']?.split(',')[0]?.trim();
   const isSecure = req.secure || forwardedProtocol === 'https';
@@ -33,6 +35,10 @@ export const register = asyncHandler(async (req, res) => {
 
 export const login = asyncHandler(async (req, res) => {
   sendAuthSuccess(req, res, await loginUser(req.body), 'Logged in');
+});
+
+export const googleLogin = asyncHandler(async (req, res) => {
+  sendAuthSuccess(req, res, await loginWithGoogle(req.body), 'Logged in');
 });
 
 export const getMe = asyncHandler(async (req, res) => {
