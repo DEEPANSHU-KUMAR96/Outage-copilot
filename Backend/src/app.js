@@ -17,8 +17,10 @@ app.use(cookieParser());
 app.set('trust proxy', 1);
 app.use(morgan('combined'));
 app.use(express.json({ limit: '100kb' }));
-app.use(cors({ origin: config.CLIENT_URL, credentials: true }));
-app.use(helmet());
+app.use(cors({ origin: config.CLIENT_URLS, credentials: true }));
+app.use(helmet({
+  crossOriginOpenerPolicy: { policy: 'same-origin-allow-popups' },
+}));
 app.use(apiLimiter);
 
 app.use('/api', routes);

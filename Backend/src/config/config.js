@@ -71,7 +71,10 @@ export const config = {
   PORT: Number(process.env.PORT) || 8000,
   MONGO_URI: process.env.MONGO_URI,
   REDIS_URL: process.env.REDIS_URL || "redis://default:6379",
-  CLIENT_URL: process.env.CLIENT_URL || "http://localhost:5173",
+  CLIENT_URLS: (process.env.CLIENT_URL || "http://localhost:5173")
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean),
   BREVO_API_KEY: process.env.BREVO_API_KEY || "",
   BREVO_SEND_URL: process.env.BREVO_SEND_URL || "",
   EMAIL_FROM_EMAIL: process.env.EMAIL_FROM_EMAIL || "noreply@outagecopilot.com",

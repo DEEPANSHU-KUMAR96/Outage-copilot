@@ -32,7 +32,7 @@ const authenticate = async (socket, next) => {
 
 export const initSocket = (httpServer) => {
   io = new Server(httpServer, {
-    cors: { origin: config.CLIENT_URL, credentials: true },
+    cors: { origin: config.CLIENT_URLS, credentials: true },
   });
   io.use(authenticate);
 
