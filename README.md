@@ -8,9 +8,24 @@
 | Backend API | [outage-copilot.onrender.com](https://outage-copilot.onrender.com) |
 | API health | [GET /api/health](https://outage-copilot.onrender.com/api/health) |
 
+## Product screenshots
+
+### Sign-in
+
+![Outage Copilot sign-in page](docs/images/login.png)
+
+### Live service dashboard
+
+![Outage Copilot live service dashboard](docs/images/dashboard.png)
+
+### AI-assisted email composer
+
+![Outage Copilot AI-assisted email composer](docs/images/email-composer.png)
+
 ## Contents
 
 - [Product features](#product-features)
+- [Product screenshots](#product-screenshots)
 - [Architecture](#architecture)
 - [Repository structure](#repository-structure)
 - [Technology stack](#technology-stack)
