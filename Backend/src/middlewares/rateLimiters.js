@@ -42,3 +42,10 @@ export const emailLimiter = createLimiter({
   keyGenerator: byUser,
   message: 'Email limit reached, please try again later',
 });
+
+export const telegramLimiter = createLimiter({
+  windowMs: HOUR,
+  limit: 10,
+  keyGenerator: byUser,
+  message: 'Too many Telegram link requests, please try again later',
+});

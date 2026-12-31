@@ -6,8 +6,9 @@ const userSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     // Accounts created with Google have no password
     passwordHash: { type: String, select: false },
-    // sparse: users without a googleId do not clash with each other
     googleId: { type: String, unique: true, sparse: true },
+    // Set when the user connects their Telegram. One chat belongs to one account.
+    telegramChatId: { type: String, unique: true, sparse: true },
   },
   { timestamps: true }
 );

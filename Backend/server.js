@@ -8,6 +8,7 @@ import { startEmailWorker } from './src/workers/emailWorker.js';
 import { startStatusWorker } from './src/workers/statusWorker.js';
 import { startAlertWorker } from './src/workers/alertWorker.js';
 import { scheduleStatusChecks } from './src/queues/statusQueue.js';
+import { startTelegramPoller } from './src/workers/telegramPoller.js';
 import { logger } from './src/utils/logger.js';
 
 const SHUTDOWN_TIMEOUT_MS = 10000;
@@ -52,7 +53,7 @@ const startServer = async () => {
   const io = initSocket(server);
 
   // Workers start after the socket server so they can notify clients right away
-  const workers = [startEmailWorker(), startStatusWorker(), startAlertWorker()];
+  const workers = [startEmailWorker(), startStatusWorker(), startAlertWorker(), startTelegramPoller()];
   await scheduleStatusChecks();
 
   registerShutdown({ io, workers });
