@@ -189,6 +189,7 @@ Open the local URL printed by Vite (normally `http://localhost:5173`).
 
 | Directory | Command | Purpose |
 | --- | --- | --- |
+| `Backend` | `npm test` | Run backend Jest unit tests |
 | `Backend` | `npm run dev` | Run the API with Nodemon |
 | `Backend` | `npm start` | Run the API in production mode |
 | `Frontend` | `npm run dev` | Start the Vite development server |
@@ -289,8 +290,16 @@ The browser origin must exactly match an entry in `CLIENT_URL`; scheme, hostname
 3. Keep pull requests focused. Include implementation notes, configuration or migration steps, and screenshots for UI changes.
 4. Run the relevant checks before requesting review:
    - Frontend UI changes: `npm run lint` and `npm run build` from `Frontend`.
-   - Backend changes: manually exercise the affected endpoint or worker with the required local services configured. The backend package does not currently define an automated test command.
+   - Backend changes: run `npm test` from `Backend`; also exercise integrations manually when changes require MongoDB, Redis, or third-party providers.
 5. Request review, address feedback, and merge only after the change is verified.
+
+GitHub Actions runs backend Jest tests and frontend lint/build checks for pull
+requests targeting `main` and pushes to `main`. Successful pushes to `main`
+deploy the frontend to Vercel and trigger the Render backend deployment. Add
+the `VERCEL_TOKEN`, `VERCEL_PROJECT_ID`, `VERCEL_ORG_ID`, and
+`RENDER_DEPLOY_HOOK` repository secrets for main-branch deployments. Missing
+deployment secrets fail the relevant deployment job with a configuration
+error.
 
 ### Code organization conventions
 
@@ -313,5 +322,4 @@ The browser origin must exactly match an entry in `CLIENT_URL`; scheme, hostname
 ## Current limitations
 
 - The monitored endpoint list is configured in backend source rather than through an admin UI.
-- The backend package currently has no automated test runner configured.
 - Delivery, alerts, OAuth, and AI generation depend on external providers and their availability, configuration, quotas, and credentials.
