@@ -32,17 +32,21 @@ afterEach(() => {
 
 describe('startTelegramPoller', () => {
   test('backs off after consecutive polling failures and stops cleanly', async () => {
+    let signalThirdPoll;
+    const thirdPollStarted = new Promise((resolve) => {
+      signalThirdPoll = resolve;
+    });
     getTelegramUpdates
       .mockRejectedValueOnce(new Error('Telegram getUpdates failed: fetch failed (ECONNRESET)'))
       .mockRejectedValueOnce(new Error('Telegram getUpdates failed: fetch failed (ECONNRESET)'))
-      .mockImplementationOnce(() => new Promise(() => {}));
+      .mockImplementationOnce(() => {
+        signalThirdPoll();
+        return new Promise(() => {});
+      });
     sleep.mockImplementation(() => new Promise((resolve) => setTimeout(resolve, 0)));
     const poller = startTelegramPoller();
 
-    for (let attempt = 0; attempt < 20 && getTelegramUpdates.mock.calls.length < 3; attempt += 1) {
-      await new Promise((resolve) => setImmediate(resolve));
-    }
-
+    await thirdPollStarted;
     await poller.close();
 
     expect(sleep.mock.calls.map(([delay]) => delay)).toEqual([5000, 10000]);
@@ -55,14 +59,19 @@ describe('startTelegramPoller', () => {
   });
 
   test('waits for the Redis lock instead of polling from a second backend instance', async () => {
+    let signalPollStarted;
+    const pollStarted = new Promise((resolve) => {
+      signalPollStarted = resolve;
+    });
     redis.set.mockResolvedValueOnce(null).mockResolvedValueOnce('OK');
-    getTelegramUpdates.mockImplementationOnce(() => new Promise(() => {}));
+    getTelegramUpdates.mockImplementationOnce(() => {
+      signalPollStarted();
+      return new Promise(() => {});
+    });
     sleep.mockResolvedValue(undefined);
 
     const poller = startTelegramPoller();
-    for (let attempt = 0; attempt < 20 && getTelegramUpdates.mock.calls.length === 0; attempt += 1) {
-      await new Promise((resolve) => setImmediate(resolve));
-    }
+    await pollStarted;
     await poller.close();
 
     expect(redis.set).toHaveBeenCalledTimes(2);
@@ -73,19 +82,24 @@ describe('startTelegramPoller', () => {
   });
 
   test('backs off and reports a Telegram getUpdates conflict clearly', async () => {
+    let signalSecondPoll;
+    const secondPollStarted = new Promise((resolve) => {
+      signalSecondPoll = resolve;
+    });
     getTelegramUpdates
       .mockRejectedValueOnce(
         new Error(
           'Telegram getUpdates failed: Conflict: terminated by other getUpdates request'
         )
       )
-      .mockImplementationOnce(() => new Promise(() => {}));
+      .mockImplementationOnce(() => {
+        signalSecondPoll();
+        return new Promise(() => {});
+      });
     sleep.mockResolvedValue(undefined);
 
     const poller = startTelegramPoller();
-    for (let attempt = 0; attempt < 20 && getTelegramUpdates.mock.calls.length < 2; attempt += 1) {
-      await new Promise((resolve) => setImmediate(resolve));
-    }
+    await secondPollStarted;
     await poller.close();
 
     expect(sleep).toHaveBeenCalledWith(60000);
