@@ -8,7 +8,7 @@ export default function TelegramCard() {
   const { isConnected, link, isWorking, error, connect, cancel, disconnect } = useTelegram();
 
   return (
-    <section className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <section className="rounded-2xl border border-white/10 bg-white/3 p-5">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h2 className="font-semibold text-white">Telegram alerts</h2>

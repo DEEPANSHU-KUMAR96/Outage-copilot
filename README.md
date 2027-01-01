@@ -42,7 +42,7 @@
 - **Live service health:** periodically probes Microsoft Graph, Microsoft login, Outlook web, and Outlook.com. The configured check interval defaults to 60 seconds.
 - **Incident history:** records service outages and recoveries. An incident is opened after two consecutive failed checks and is resolved when the service recovers.
 - **Operational dashboard:** presents service status, response times, incident history, and summary metrics. The frontend refreshes status data and receives live updates over Socket.IO.
-- **Telegram notifications:** queues alerts for incident openings and recoveries. Newly opened incidents can include an AI-generated summary.
+- **Telegram notifications:** queues alerts for incident openings and recoveries. Newly opened incidents can include an AI-generated summary. A Redis lock ensures only one backend instance polls Telegram updates at a time.
 - **AI-assisted email:** generates a short email draft from a situation description, with professional, friendly, or formal tone and English, Hindi, or Hinglish language options.
 - **Queued email delivery:** accepts an email and processes delivery asynchronously through Brevo. Email jobs can be queried by their job ID.
 - **Authentication:** supports email/password and Google sign-in. Protected API requests use an HTTP-only session cookie.
@@ -317,6 +317,7 @@ error.
 - Use exact HTTPS frontend origins in production CORS configuration. Limit local origins to development workflows.
 - Email sending and AI drafting require functioning third-party credentials and may incur provider usage or charges.
 - Monitor Render logs and `/api/health` for backend/dependency failures. A healthy health endpoint confirms API, MongoDB, and Redis connectivity; it does not guarantee every external provider is healthy.
+- If Telegram reports a `getUpdates` conflict after deployment, check that no other process or deployment is polling with the same bot token. The Redis lock coordinates instances sharing this application's Redis; it cannot coordinate external pollers.
 - Add a new monitored endpoint in `Backend/src/config/services.js`; verify its expected response and avoid endpoints that block or rate-limit automated probes.
 
 ## Current limitations
