@@ -14,7 +14,7 @@ import { apiLimiter } from './middlewares/rateLimiters.js';
 const app = express();
 app.use(cookieParser());
 
-app.set('trust proxy', 1);
+if (config.NODE_ENV === 'production') app.set('trust proxy', 1);
 app.use(morgan('combined'));
 app.use(express.json({ limit: '100kb' }));
 app.use(cors({ origin: config.CLIENT_URLS, credentials: true }));

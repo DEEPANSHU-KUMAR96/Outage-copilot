@@ -10,6 +10,8 @@ import IncidentList from '../components/IncidentList';
 import ComposePanel from '../../emails/components/ComposePanel';
 import { BrandLogoIcon, RelayMailIcon } from '../../auth/components/AuthIcons';
 import { formatTimeAgo } from '../../../utils/formatters';
+import TelegramCard from '../../telegram/components/TelegramCard';
+
 
 export default function DashboardPage() {
   const { user, logout } = useAuth();
@@ -188,6 +190,9 @@ export default function DashboardPage() {
                 <IncidentList incidents={incidents} />
               </Panel>
             </div>
+
+            {/* Telegram Alerts */}
+            <TelegramCard />
 
             {/* Email Compose Panel */}
             <Panel

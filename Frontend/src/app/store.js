@@ -4,6 +4,7 @@ import { AUTH_EXPIRED_EVENT } from "../constants/auth";
 import statusReducer from "../features/status/state/statusSlice";
 import aiReducer from "../features/ai/state/aiSlice";
 import emailReducer from "../features/emails/state/emailSlice";
+import telegramReducer from '../features/telegram/state/telegramSlice';
 
 export const store = configureStore({
   reducer: {
@@ -11,6 +12,7 @@ export const store = configureStore({
     status: statusReducer,
     ai: aiReducer,
     emails: emailReducer,
+    telegram: telegramReducer,
   },
 });
 

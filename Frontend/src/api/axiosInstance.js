@@ -13,7 +13,7 @@ export const api = axios.create({
 api.interceptors.response.use(
   (response) => response.data?.data ?? response.data,
   (error) => {
-    const isProtectedRequest = /^\/(?:auth\/me|emails|ai)(?:\/|$)/.test(
+    const isProtectedRequest = /^\/(?:auth\/me|emails|ai|telegram)(?:\/|$)/.test(
       error.config?.url || ''
     );
     if (error.response?.status === 401 && isProtectedRequest) {
